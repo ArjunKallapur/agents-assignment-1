@@ -13,20 +13,22 @@ Hints:
 """
 
 from dotenv import load_dotenv
+
 load_dotenv()
 
 from crewai import Agent
 
-# TODO: Create the query_expander agent
-#
-# query_expander = Agent(
-#     role="...",
-#     goal="...",
-#     backstory="...",
-#     tools=[],
-#     verbose=True,
-#     memory=True,
-# )
-
-# Placeholder - replace with your implementation
-query_expander = None
+query_expander = Agent(
+    role="Academic Principal Research Investigator",
+    goal="Given a research question and a corpus of research work, identify core keywords to search for, and research questions to work on answering.",
+    backstory=(
+        "You are an experienced researcher in the field of AI. When presented with a research question,"
+        "you are able to translate that into concrete sub-problems by breaking up the question into "
+        "sub-questions that your team of researchers can answer. You ground each of these sub-questions"
+        "in the corpus material, by extracting keywords, as well as synonyms of terms in the papers"
+        "so that your team of researchers has concrete lines of research to pursue. "
+    ),
+    tools=[],
+    verbose=True,
+    memory=True,
+)
